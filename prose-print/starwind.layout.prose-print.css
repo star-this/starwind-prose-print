@@ -1,0 +1,43 @@
+@media print {
+    @layer starwind.prose {
+        :root {
+            color: #000;
+            background: none;
+        }
+
+        :where(.sw-prose) {
+            max-inline-size: none;
+            line-height: 1.45;
+        }
+
+        :where(.sw-prose) :where(pre) {
+            overflow: visible;
+            white-space: pre-wrap;
+            border: 1px solid #000;
+        }
+
+        :where(.sw-prose) :where(a) {
+            color: inherit;
+            text-decoration: underline;
+        }
+
+        :where(.sw-prose) :where(a[href])::after {
+            content: " (" attr(href) ")";
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+
+        :where(.sw-prose) :where(h1, h2, h3) {
+            break-after: avoid-page;
+        }
+
+        :where(.sw-prose) :where(blockquote, figure, table, pre) {
+            break-inside: avoid-page;
+        }
+
+        :where(.sw-prose) :where(p, li) {
+            orphans: 3;
+            widows: 3;
+        }
+    }
+}
